@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn
+torch
+transformers>=4.30,<5
+accelerate

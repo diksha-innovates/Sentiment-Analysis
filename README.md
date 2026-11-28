@@ -1,3 +1,38 @@
+# User Feedback Sentiment Analysis
+
+Fine-tunes a pretrained BERT (`bert-base-uncased`) model to classify user feedback text as positive, negative, or neutral, using HuggingFace `transformers` and PyTorch.
+
+## What it does
+
+The notebook (`User_Feedback_Sentiment_Analysis.ipynb`):
+1. Defines a `FeedbackDataset` wrapping BERT tokenization for PyTorch's `Trainer` API.
+2. Creates a small demo CSV of labeled feedback text.
+3. Fine-tunes `BertForSequenceClassification` (3 classes: positive/negative/neutral) on a train/validation split.
+4. Evaluates the model and reports accuracy via a `compute_metrics` function.
+5. Generates a plain-language summary of the overall sentiment, and exposes a `f(x)` helper for scoring new text.
+
+## How to run
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute User_Feedback_Sentiment_Analysis.ipynb
+```
+
+Or open it in Jupyter/Colab and run all cells top to bottom.
+
+## Current state & limitations
+
+This is a learning/demo project, not a production pipeline:
+- The dataset is a **hand-written, 3-row demo CSV** created inline in the notebook (not a real feedback dataset). It exists only to exercise the full training/eval/inference pipeline end-to-end; accuracy numbers on it are not meaningful and shouldn't be read as model quality.
+- With only 3 examples split 80/20, the train/validation sets are both extremely small (effectively 2 train / 1 validation example), so the reported metrics are illustrative only.
+- To get meaningful results, swap `feedback.csv` for a real labeled dataset (e.g. Yelp/Amazon reviews, or your own product feedback export) with the same `text`/`sentiment` columns.
+- No model checkpoint is committed to the repo (BERT weights are downloaded at runtime via `transformers`).
+
+## Key results
+
+Training/eval metrics (loss, accuracy) are printed inline in the notebook output cells when it is executed — see the outputs of the "Model Training" and "Model Evaluation" cells after running it. Because the demo dataset has only 3 rows, these numbers demonstrate that the pipeline runs correctly end-to-end rather than representing real-world model performance.
 
 # What is Sentiment Analysis
 
